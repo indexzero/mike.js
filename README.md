@@ -198,3 +198,8 @@ check the type and may convert the value to bytes.
 - `hybridDerive` authenticates neither party, so you must make sure that the public keys belong to
   whom you expect. With long-term keys it also has no forward secrecy: the same keys always give the
   same output, and anyone who later obtains either party's secret keys can compute it.
+
+## License
+
+Apache-2.0; see [LICENSE](LICENSE). The built packages contain compiled code from `mike_rs`, which
+has the same license.
