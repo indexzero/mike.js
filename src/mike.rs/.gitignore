@@ -1,0 +1,6 @@
+# Written by `pnpm build`
+*.node
+binding.cjs
+binding.d.cts
+index.js
+index.d.ts

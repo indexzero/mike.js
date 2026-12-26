@@ -1,0 +1,37 @@
+{
+  "name": "@mike.js/native",
+  "version": "0.0.0",
+  "description": "MIKE post-quantum key exchange as a native Node.js addon",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "binding.cjs",
+    "*.node"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "napi": {
+    "name": "mike"
+  },
+  "scripts": {
+    "build": "napi build --platform --release --js binding.cjs --dts binding.d.cts && tsc -p tsconfig.build.json",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "clean": "rm -f *.node binding.cjs binding.d.cts index.js index.d.ts && cargo clean --release -p mike-js-native"
+  },
+  "dependencies": {
+    "@types/node": "*"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^2.18.4"
+  }
+}

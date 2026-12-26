@@ -1,0 +1,25 @@
+{
+  "name": "mike.js-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "MIKE post-quantum key exchange for Node.js and the browser",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.34.0",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test && node --test \"test/*.test.ts\"",
+    "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.json",
+    "bench": "node bench/bench.ts",
+    "clean": "pnpm -r run clean && cargo clean"
+  },
+  "devDependencies": {
+    "@mike.js/native": "workspace:*",
+    "@mike.js/wasm": "workspace:*",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

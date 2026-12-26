@@ -1,0 +1,21 @@
+[package]
+name = "mike-js-native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Never enable `allow_non_canonical_pk`: it turns off part of public-key validation.
+mike_rs = { git = "https://github.com/tensor-MIKE/mike_rs", rev = "29052e02f94462de4f65b18e035c57484e64cd43" }
+fp2 = "0.5.1"
+rand_core = { version = "0.9", features = ["os_rng"] }
+napi = { version = "2", features = ["napi8"] }
+napi-derive = "2"
+
+[build-dependencies]
+napi-build = "2"
